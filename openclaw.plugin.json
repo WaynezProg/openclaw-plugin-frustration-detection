@@ -1,0 +1,7 @@
+{
+  "id": "frustration-detection",
+  "name": "Frustration Detection",
+  "version": "1.0.0",
+  "description": "Detects user frustration via pattern matching and injects empathetic context into agent prompts",
+  "entry": "index.ts"
+}
