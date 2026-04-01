@@ -32,12 +32,10 @@ export default function register(api: OpenClawPluginApi) {
   // Hook 1: Analyze incoming messages for frustration
   api.on('inbound_claim', (event, ctx) => {
     const sessionKey = `${ctx.channelId}:${ctx.accountId}:${ctx.conversationId}`;
-    const agentId = sessionKey; // approximation — will be refined when agent context is available
 
-    // Skip excluded agents
-    if (cfg.excludeAgents.length > 0) {
-      // We don't have agentId in inbound_claim context, so skip this check here.
-      // Filtering by agent happens in before_prompt_build.
+    // Register conversationId → sessionKey mapping for cross-hook fallback
+    if (ctx.conversationId) {
+      stateManager.registerConversation(ctx.conversationId, sessionKey);
     }
 
     const content = event.content || event.body || '';
